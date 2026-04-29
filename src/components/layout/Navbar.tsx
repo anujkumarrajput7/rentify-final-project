@@ -40,10 +40,16 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">R</span>
+              <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center overflow-hidden">
+                <img
+                  src="/logo.png"
+                  alt="Rentify Logo"
+                  className="w-7 h-7 object-contain"
+                />
               </div>
-              <span className="font-display font-bold text-xl text-foreground">Rentify</span>
+              <span className="font-display font-bold text-xl text-foreground">
+                Rentify
+              </span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -83,7 +89,9 @@ const Navbar = () => {
                       <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                         <User className="w-4 h-4 text-primary" />
                       </div>
-                      <span className="hidden md:inline font-medium">{user?.name}</span>
+                      <span className="hidden md:inline font-medium">
+                        {user?.name}
+                      </span>
                       <ChevronDown className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -93,7 +101,10 @@ const Navbar = () => {
                       My Address
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout} className="text-destructive">
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      className="text-destructive"
+                    >
                       <LogOut className="w-4 h-4 mr-2" />
                       Logout
                     </DropdownMenuItem>
@@ -117,7 +128,11 @@ const Navbar = () => {
                 className="lg:hidden"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </Button>
             </div>
           </div>
@@ -152,10 +167,17 @@ const Navbar = () => {
 
                 {!isAuthenticated && (
                   <div className="flex gap-2 mt-2 pt-2 border-t border-border">
-                    <Button variant="outline" className="flex-1" onClick={() => navigate('/auth')}>
+                    <Button
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => navigate('/auth')}
+                    >
                       Login
                     </Button>
-                    <Button className="flex-1" onClick={() => navigate('/auth?mode=signup')}>
+                    <Button
+                      className="flex-1"
+                      onClick={() => navigate('/auth?mode=signup')}
+                    >
                       Sign Up
                     </Button>
                   </div>
@@ -166,7 +188,10 @@ const Navbar = () => {
         </div>
       </nav>
 
-      <LocationModal open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen} />
+      <LocationModal
+        open={isLocationModalOpen}
+        onOpenChange={setIsLocationModalOpen}
+      />
     </>
   );
 };
